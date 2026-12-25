@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    background-color: #fcfbf9;
+    color: #222428;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7e6bc4;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wellness-gradient {
+    background: radial-gradient(circle at 12% 18%, rgba(225, 218, 242, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(204, 224, 212, 0.5) 0%, transparent 45%),
+      #fcfbf9;
+  }
+
+  .card-surface {
+    @apply bg-white border border-sand-200 rounded-2xl shadow-soft;
+  }
+}
+
+/* Custom calming range slider */
+input[type='range'].intensity-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type='range'].intensity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6753ae;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(83, 65, 144, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].intensity-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type='range'].intensity-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6753ae;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(83, 65, 144, 0.35);
+  cursor: pointer;
+}
